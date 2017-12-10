@@ -1,0 +1,177 @@
+<?php
+/**
+* Plugin Name: WP Headers and Footers
+* Plugin URI: http://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/
+* Description: Allows you to insert code or text in the header or footer of your WordPress site.
+* Version: 1.0.0
+* Author: WPBrigade
+* Author URI: https://www.WPBrigade.com/
+* License: GPLv3
+* Text Domain: wp-headers-and-footers
+* Domain Path: /languages
+*
+* @package wp-headers-and-footers
+* @category Core
+* @author WPBrigade
+*/
+
+
+if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
+
+  final class WPHeaderAndFooter {
+
+    /**
+    * @var string
+    */
+    public $version = '1.0.0';
+
+    /**
+    * @var The single instance of the class
+    * @since 1.0.0
+    */
+
+    protected static $_instance = null;
+
+    /* * * * * * * * * *
+    * Class constructor
+    * * * * * * * * * */
+    public function __construct() {
+
+      $this->define_constants();
+      $this->includes();
+      $this->_hooks();
+
+    }
+
+    /**
+    * Include required core files used in admin and on the frontend.
+    */
+
+    public function includes() {
+
+      include_once( WPHEADERANDFOOTER_DIR_PATH . 'classes/class-setup.php' );
+    }
+
+    /**
+    * Hook into actions and filters
+    * @since  1.0.0
+    */
+    private function _hooks() {
+
+      add_action( 'plugins_loaded',         array( $this, 'textdomain' ) );
+      add_action( 'admin_enqueue_scripts',  array( $this, '_admin_scripts' ) );
+      add_action( 'wp_head',                array( $this, 'frontendHeader' ) );
+		  add_action( 'wp_footer',              array( $this, 'frontendFooter' ) );
+    }
+
+    /**
+    * Define WP Header and Footer Constants
+    */
+    private function define_constants() {
+
+      $this->define( 'WPHEADERANDFOOTER_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+      $this->define( 'WPHEADERANDFOOTER_DIR_PATH', plugin_dir_path( __FILE__ ) );
+      $this->define( 'WPHEADERANDFOOTER_DIR_URL', plugin_dir_url( __FILE__ ) );
+      $this->define( 'WPHEADERANDFOOTER_ROOT_PATH',  dirname( __FILE__ ) . '/' );
+      $this->define( 'WPHEADERANDFOOTER_VERSION', $this->version );
+      $this->define( 'WPHEADERANDFOOTER_FEEDBACK_SERVER', 'https://wpbrigade.com/' );
+    }
+
+    function _admin_scripts() {
+      wp_enqueue_style( 'wpheaderandfooter_stlye', plugins_url( 'asset/css/style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
+    }
+
+    /**
+    * Define constant if not already set
+    * @param  string $name
+    * @param  string|bool $value
+    */
+    private function define( $name, $value ) {
+      if ( ! defined( $name ) ) {
+        define( $name, $value );
+      }
+    }
+
+    /**
+    * Main Instance
+    *
+    * @since 1.0.0
+    * @static
+    * @see wpheaderandfooter_loader()
+    * @return Main instance
+    */
+    public static function instance() {
+      if ( is_null( self::$_instance ) ) {
+        self::$_instance = new self();
+      }
+      return self::$_instance;
+    }
+
+
+    /**
+    * Load Languages
+    * @since 1.0.0
+    */
+    public function textdomain() {
+
+      $plugin_dir =  dirname( plugin_basename( __FILE__ ) ) ;
+      load_plugin_textdomain( 'wp-headers-and-footers', false, $plugin_dir . '/languages/' );
+    }
+
+    /**
+  	* Outputs script / CSS to the header
+  	*/
+  	function frontendHeader() {
+  		$this->_output( 'wp_header_textarea' );
+  	}
+
+  	/**
+  	* Outputs script / CSS to the footer
+  	*/
+  	function frontendFooter() {
+  		$this->_output( 'wp_footer_textarea' );
+  	}
+
+    /**
+  	* Outputs the given setting, if conditions are met
+  	*
+  	* @param string $script Setting Name
+  	* @return output
+  	*/
+  	function _output( $script ) {
+
+  		// Ignore admin, feed, robots or trackbacks
+  		if ( is_admin() || is_feed() || is_robots() || is_trackback() ) :
+  			return;
+  		endif;
+
+  		// Get meta
+      $_wphaf_setting = get_option( 'wpheaderandfooter_basics' );
+      $meta = ! empty ( $_wphaf_setting[$script] ) ? $_wphaf_setting[$script] : false;
+
+  		if ( trim( $meta ) == '' || ! $meta ) :
+  			return;
+  		endif;
+
+      // Output
+      echo wp_unslash( $meta );
+
+  	}
+  }
+
+endif;
+
+
+/**
+* Returns the main instance of WP to prevent the need to use globals.
+*
+* @since  1.0.0
+* @return WPHeaderAndFooter
+*/
+function wpheaderandfooter_loader() {
+  return WPHeaderAndFooter::instance();
+}
+
+// Call the function
+wpheaderandfooter_loader();
+new WPHeaderAndFooter_Setting();

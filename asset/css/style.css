@@ -1,0 +1,6 @@
+.wp-header-and-footer .group h2{
+  display: none;
+}
+.wp-header-and-footer textarea{
+  width: 35em;
+}
