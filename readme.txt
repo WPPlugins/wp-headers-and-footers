@@ -1,9 +1,10 @@
 === WordPress Headers and Footers ===
-Contributors: WPBrigade
+Contributors: WPBrigade, hiddenpearls
 Tags: header script, add footer script, insert header code, add script headers and footers,
-Requires at least: 3.0
-Tested up to: 4.9
-Stable tag: 1.0.0
+Requires at least: 4.0
+Tested up to: 5.4
+Stable tag: 1.1.0
+Requires PHP: 5.6.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,11 +44,16 @@ It helps for WordPress users to add a JS/CSS code directly in their site without
 
 == Changelog ==
 
+= 1.1.0 - 2020-03-21 =
+* Compatibility : WordPress 5.4
+* Enhancement: Dashboard Design updated.
+
+
 = 1.0.0 =
 * Initial Release.
 
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-* Initial release.
+= 1.1.0 =
+* Started giving life to this plugin now by making it compatible to 5.4

@@ -4,3 +4,69 @@
 .wp-header-and-footer textarea{
   width: 35em;
 }
+
+
+/*--Side bar style--*/
+.header-and-footer-setting {
+  width: calc( 100% - 325px);
+  float: left;
+  padding-right: 30px;
+  padding-top:30px;
+}
+
+.wp-header-and-footer .wpbr-sidebar {
+  padding-top:30px;
+  width: 295px;
+  float: right;
+  box-sizing: border-box;
+}
+.wp-header-and-footer .postbox {
+  padding: 0 10px 10px 10px;
+}
+
+.wp-header-and-footer .wpbr-sidebar h2 {
+  margin: 0;
+  padding: 10px 10px 10px 30px;
+  border-bottom: 1px solid #000;
+  color: #000;
+  
+}
+.wp-header-and-footer .wpbr-sidebar ul.plugins_lists li  {
+  padding-left: 10px;
+}
+.wp-header-and-footer .wpbr-sidebar ul li a {
+  width: 100%;
+  display: block;
+  position: relative;
+}
+.wp-header-and-footer .wpbr-sidebar ul li a:hover{
+  text-decoration: underline;
+}
+.wp-header-and-footer .wpbr-sidebar .dashicons {
+  position: absolute;
+  right: 10px;
+  margin-top: 3px;
+}
+.wp-header-and-footer .wpbr-sidebar .button{
+  color: #000;
+  border-color:transparent;
+}
+.wp-header-and-footer .wpbr-sidebar .button:hover{
+  border-color:#000;
+}
+.wp-header-and-footer .wpbr-sidebar h2 .dashicons{
+  position: absolute;
+  left: 10px;
+  top: 5px;
+  font-size: 23px;
+}
+.wp-header-and-footer .plugins_lists a{
+  color:#000;
+  font-size:14px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.wp-header-and-footer .plugins_lists a:hover{
+  text-decoration: underline;
+}
