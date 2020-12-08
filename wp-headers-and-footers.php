@@ -3,9 +3,9 @@
  * Plugin Name: WP Headers and Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: WPBrigade
- * Author URI: https://www.WPBrigade.com/
+ * Author URI: https://wpbrigade.com/?utm_source=plugin-meta&utm_medium=author-uri-link
  * License: GPLv3
  * Text Domain: wp-headers-and-footers
  * Domain Path: /languages
@@ -23,7 +23,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.1.0';
+		public $version = '1.2.0';
 
 		/**
 		 * @var The single instance of the class

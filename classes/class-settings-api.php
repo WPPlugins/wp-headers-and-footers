@@ -99,7 +99,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 
 				if ( isset( $section['desc'] ) && ! empty( $section['desc'] ) ) {
 					$section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
-					$callback        = create_function( '', 'echo "' . str_replace( '"', '\"', $section['desc'] ) . '";' );
+					$callback = call_user_func( array( $this, 'get_description' ), $section['desc'] );
 				} elseif ( isset( $section['callback'] ) ) {
 					$callback = $section['callback'];
 				} else {
@@ -144,6 +144,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			foreach ( $this->settings_sections as $section ) {
 				register_setting( $section['id'], $section['id'], array( $this, 'sanitize_options' ) );
 			}
+		}
+		/**
+		* Get Section Description
+		* @param string $desc [description]
+		*
+		* @since 1.1.1
+		*/
+		function get_description( $desc ) {
+			return $desc;
 		}
 
 		/**
