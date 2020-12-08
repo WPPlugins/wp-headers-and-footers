@@ -2,10 +2,10 @@
 Contributors: WPBrigade, hiddenpearls, desideveloper
 Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-link
 Donate link: Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=donate-url-link
-Tags: header script, add footer script, insert header code, add script headers and footers,
+Tags: header, footer, code, css, Facebook Pixel
 Requires at least: 5.0
 Tested up to: 5.6
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,9 +13,9 @@ Include inline javascript, stylesheets, CSS code or anything you want in Header 
 
 == Description ==
 
-This is a simple plugin to add inline javascript, stylesheets, CSS code or anything you want in Header and Footer areas of your WordPress with ease.
+This is a simple plugin to add inline javascript, stylesheets, CSS code, or anything you want in the Header and Footer areas of your WordPress with ease.
 
-It helps for WordPress users to add a JS/CSS code directly in their site without touching their themes.
+It helps WordPress users to add JS/CSS code directly to their site without touching their themes.
 
 == Installation ==
 
@@ -45,13 +45,16 @@ It helps for WordPress users to add a JS/CSS code directly in their site without
 
 == Changelog ==
 
-= 1.1.1 - 2020-12-07 = //Schedule
+= 1.2.1 - 2020-12-08 = 
+* Compatibility : WordPress 5.6
+* Bugfix: PHP Error.
+
+= 1.2.0 - 2020-12-08 = 
 * Bugfix: Remove PHP 7 deprecated function.
 
 = 1.1.0 - 2020-03-21 =
 * Compatibility : WordPress 5.4
 * Enhancement: Dashboard Design updated.
-
 
 = 1.0.0 =
 * Initial Release.
@@ -59,5 +62,5 @@ It helps for WordPress users to add a JS/CSS code directly in their site without
 
 == Upgrade Notice ==
 
-= 1.1.0 =
-* Started giving life to this plugin now by making it compatible to 5.4
+= 1.2.1 =
+* Upgrade Immediately.
