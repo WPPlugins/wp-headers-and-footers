@@ -145,15 +145,6 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				register_setting( $section['id'], $section['id'], array( $this, 'sanitize_options' ) );
 			}
 		}
-		/**
-		* Get Section Description
-		* @param string $desc [description]
-		*
-		* @since 1.1.1
-		*/
-		function get_description( $desc ) {
-			return $desc;
-		}
 
 		/**
 		 * Get field description for display
@@ -517,7 +508,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 						<?php
 						do_action( 'wsa_form_top_' . $form['id'], $form );
 						settings_fields( $form['id'] );
-						do_settings_sections( $form['id'] );
+						$this->do_settings_sections( $form['id'] );
 						do_action( 'wsa_form_bottom_' . $form['id'], $form );
 						if ( isset( $this->settings_fields[ $form['id'] ] ) ) :
 							?>
@@ -534,14 +525,21 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				<h2> <span class="dashicons dashicons-share"></span> <?php esc_html_e( 'Spread the Word', 'wp-header-and-footer' ); ?></h2>
 					<ul>
 						<li>
-							<a href="http://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-header-and-footer' ); ?>"><?php esc_html_e( 'Share on Twitter', 'wp-header-and-footer' ); ?><span class="dashicons dashicons-twitter"></span></a>
-						</li>
-						<li>
-							<a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-headers-and-footers/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin', 'wp-header-and-footer' ); ?>"><?php esc_html_e( 'Share on Facebook', 'wp-header-and-footer' ); ?><span class="dashicons dashicons-facebook"></span>
+							<a href="http://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-header-and-footer' ); ?>">
+								<?php esc_html_e( 'Share on Twitter', 'wp-header-and-footer' ); ?>
+								<span class="dashicons dashicons-twitter"></span>
 							</a>
 						</li>
 						<li>
-							<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/#new-post" class="button wordpress" target="_blank" title="Rate on WordPress.org"><?php esc_html_e( 'Rate on WordPress.org', 'wp-header-and-footer' ); ?><span class="dashicons dashicons-wordpress"></span>
+							<a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-headers-and-footers/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin', 'wp-header-and-footer' ); ?>">
+								<?php esc_html_e( 'Share on Facebook', 'wp-header-and-footer' ); ?>
+								<span class="dashicons dashicons-facebook"></span>
+							</a>
+						</li>
+						<li>
+							<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/#new-post" class="button wordpress" target="_blank" title="Rate on WordPress.org">
+								<?php esc_html_e( 'Rate on WordPress.org', 'wp-header-and-footer' ); ?>
+								<span class="dashicons dashicons-wordpress"></span>
 							</a>
 						</li>
 					</ul>
@@ -551,20 +549,25 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				<!-- <p>Following are the plugins highly recommend by Team WPBrigade.</p> -->
 				<ul class="plugins_lists">
 					<li>
-						<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-header-and-footer' ); ?>">LoginPress - Login Customizer</a>
-					</li>
-
-					<li>
-						<a href="https://analytify.io/ref/73/?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-header-and-footer' ); ?>">Google Analytics by Analytify
+						<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-header-and-footer' ); ?>">
+							<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-header-and-footer' ) ?>
 						</a>
 					</li>
 
 					<li>
-						<a href="https://simplesocialbuttons.com?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-header-and-footer' ); ?>">Simple Social Buttons
+						<a href="https://analytify.io/ref/73/?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-header-and-footer' ); ?>">
+							<?php esc_html_e( 'Google Analytics by Analytify', 'wp-header-and-footer' ) ?>
 						</a>
 					</li>
-		  <li>
-						<a href="http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-header-and-footer' ); ?>">Under Construction & Maintenance mode
+
+					<li>
+						<a href="https://simplesocialbuttons.com?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-header-and-footer' ); ?>">
+							<?php esc_html_e( 'Simple Social Buttons', 'wp-header-and-footer' ) ?>
+						</a>
+					</li>
+		  			<li>
+						<a href="http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-header-and-footer&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-header-and-footer' ); ?>">
+							<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-header-and-footer' ) ?>
 						</a>
 					</li>
 				</ul>
@@ -666,6 +669,38 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		</style>
 				<?php
 			endif;
+		}
+
+		/**
+		* Get Section Description
+		* @param string $desc [description]
+		*
+		* @since 1.2.0
+		*/
+		function get_description( $desc ) {
+			return $desc;
+		}
+
+		/**
+		* Prints out all settings sections added to a particular settings page
+		*
+		* @since 1.2.1
+		*/
+		function do_settings_sections( $page ) {
+			global $wp_settings_sections, $wp_settings_fields;
+
+			if ( !isset($wp_settings_sections) || !isset($wp_settings_sections[$page]) )
+			return;
+
+			foreach ( (array) $wp_settings_sections[$page] as $section ) {
+				echo "<h3>{$section['title']}</h3>\n";
+				echo  $section['callback'] ;
+				if ( !isset($wp_settings_fields) || !isset($wp_settings_fields[$page]) || !isset($wp_settings_fields[$page][$section['id']]) )
+				continue;
+				echo '<table class="form-table">';
+				do_settings_fields($page, $section['id']);
+				echo '</table>';
+			}
 		}
 
 	}
