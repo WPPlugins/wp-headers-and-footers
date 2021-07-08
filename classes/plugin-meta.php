@@ -63,7 +63,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Plugin_Meta' ) ) :
 
 			if ( $file == $this_plugin ) {
 
-				$settings_link = sprintf( esc_html__( '%1$s Settings %2$s', 'wp-headers-and-footers' ), '<a href="' . admin_url( 'options-general.php?page=wp-header-and-footer' ) . '">', '</a>' );
+				$settings_link = sprintf( esc_html__( '%1$s Settings %2$s', 'wp-headers-and-footers' ), '<a href="' . admin_url( 'options-general.php?page=wp-headers-and-footers' ) . '">', '</a>' );
 
 				array_unshift( $links, $settings_link );
 

@@ -32,15 +32,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 */
 		function register_options_page() {
 
-			add_submenu_page( 'options-general.php', __( 'WP Headers and Footers', 'wp-header-and-footer' ), __( 'WP Headers and Footers', 'wp-header-and-footer' ), 'manage_options', 'wp-header-and-footer', array( $this, 'wp_header_and_footer_callback' ) );
+			add_submenu_page( 'options-general.php', __( 'WP Headers and Footers', 'wp-headers-and-footers' ), __( 'WP Headers and Footers', 'wp-headers-and-footers' ), 'manage_options', 'wp-headers-and-footers', array( $this, 'wp_header_and_footer_callback' ) );
 		}
 
 		function get_settings_sections() {
 			$sections = array(
 				array(
 					'id'    => 'wpheaderandfooter_basics',
-					'title' => __( 'Settings', 'wp-header-and-footer' ),
-					'desc'  => __( 'WP Headers and Footers.', 'wp-header-and-footer' ),
+					'title' => __( 'Settings', 'wp-headers-and-footers' ),
+					'desc'  => __( 'WP Headers and Footers.', 'wp-headers-and-footers' ),
 				),
 			);
 			return $sections;
@@ -49,6 +49,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		/**
 		 * Returns all the settings fields
 		 *
+		 * @since 1.0.0
+		 * @version 1.2.3
+		 * 
 		 * @return array settings fields
 		 */
 		function get_settings_fields() {
@@ -56,14 +59,20 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 				'wpheaderandfooter_basics' => array(
 					array(
 						'name'  => 'wp_header_textarea',
-						'label' => __( 'Scripts in Header', 'wp-header-and-footer' ),
-						'desc'  => sprintf( __( 'These scripts will be printed in the %1$s%2$s%3$s section.', 'wp-header-and-footer' ), '&#60', 'head', '&#62' ),
+						'label' => __( 'Scripts in Header', 'wp-headers-and-footers' ),
+						'desc'  => sprintf( __( 'These scripts will be printed in the %1$s section.', 'wp-headers-and-footers' ), '&#60head&#62' ),
+						'type'  => 'textarea',
+					),
+					array(
+						'name'  => 'wp_body_textarea',
+						'label' => __( 'Scripts in Body', 'wp-headers-and-footers' ),
+						'desc'  => sprintf( __( 'These scripts will be printed below the %1$s tag.', 'wp-headers-and-footers' ), '&#60body&#62' ),
 						'type'  => 'textarea',
 					),
 					array(
 						'name'  => 'wp_footer_textarea',
-						'label' => __( 'Scripts in Footer', 'wp-header-and-footer' ),
-						'desc'  => sprintf( __( 'These scripts will be printed above the %1$s%2$s%3$s tag.', 'wp-header-and-footer' ), '&#60', '/body', '&#62' ),
+						'label' => __( 'Scripts in Footer', 'wp-headers-and-footers' ),
+						'desc'  => sprintf( __( 'These scripts will be printed below the %1$s tag.', 'wp-headers-and-footers' ), '&#60footer&#62' ),
 						'type'  => 'textarea',
 					),
 				),
@@ -73,7 +82,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		}
 
 		function wp_header_and_footer_callback() {
-			echo '<div class="wrap wp-header-and-footer">';
+			echo '<div class="wrap wp-headers-and-footers">';
 
 			$this->settings_api->show_navigation();
 			$this->settings_api->show_forms();
