@@ -1,13 +1,18 @@
 <?php
-
 /**
  * WP Header and Footer Settings API wrapper class
+ *
+ * @package wp-headers-and-footers
  */
+
 if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
+	/**
+	 * Class WPHeaderAndFooter_Settings_API
+	 */
 	class WPHeaderAndFooter_Settings_API {
 
 		/**
-		 * settings sections array
+		 * Settings sections array
 		 *
 		 * @var array
 		 */
@@ -20,6 +25,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		 */
 		protected $settings_fields = array();
 
+		/**
+		 * The WPHeaderAndFooter_Settings_API constructor
+		 */
 		public function __construct() {
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		}
@@ -27,7 +35,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Enqueue scripts and styles
 		 */
-		function admin_enqueue_scripts() {
+		public function admin_enqueue_scripts() {
 			wp_enqueue_style( 'wp-color-picker' );
 
 			wp_enqueue_media();
@@ -38,9 +46,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Set settings sections
 		 *
-		 * @param array $sections setting sections array
+		 * @param array $sections setting sections array.
 		 */
-		function set_sections( $sections ) {
+		public function set_sections( $sections ) {
 			$this->settings_sections = $sections;
 
 			return $this;
@@ -49,9 +57,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Add a single section
 		 *
-		 * @param array $section
+		 * @param array $section The section.
 		 */
-		function add_section( $section ) {
+		public function add_section( $section ) {
 			$this->settings_sections[] = $section;
 
 			return $this;
@@ -60,15 +68,21 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Set settings fields
 		 *
-		 * @param array $fields settings fields array
+		 * @param array $fields settings fields array.
 		 */
-		function set_fields( $fields ) {
+		public function set_fields( $fields ) {
 			$this->settings_fields = $fields;
 
 			return $this;
 		}
 
-		function add_field( $section, $field ) {
+		/**
+		 * Add field in settings.
+		 *
+		 * @param array $section the section.
+		 * @param array $field the field.
+		 */
+		public function add_field( $section, $field ) {
 			$defaults = array(
 				'name'  => '',
 				'label' => '',
@@ -90,16 +104,16 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		 * This function gets the initiated settings sections and fields. Then
 		 * registers them to WordPress and ready for use.
 		 */
-		function admin_init() {
-			// register settings sections
+		public function admin_init() {
+			// register settings sections.
 			foreach ( $this->settings_sections as $section ) {
-				if ( false == get_option( $section['id'] ) ) {
+				if ( false === get_option( $section['id'] ) ) {
 					add_option( $section['id'] );
 				}
 
 				if ( isset( $section['desc'] ) && ! empty( $section['desc'] ) ) {
 					$section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
-					$callback = call_user_func( array( $this, 'get_description' ), $section['desc'] );
+					$callback        = call_user_func( array( $this, 'get_description' ), $section['desc'] );
 				} elseif ( isset( $section['callback'] ) ) {
 					$callback = $section['callback'];
 				} else {
@@ -109,7 +123,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				add_settings_section( $section['id'], $section['title'], $callback, $section['id'] );
 			}
 
-			// register settings fields
+			// register settings fields.
 			foreach ( $this->settings_fields as $section => $field ) {
 				foreach ( $field as $option ) {
 
@@ -140,7 +154,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				}
 			}
 
-			// creates our settings in the options table
+			// creates our settings in the options table.
 			foreach ( $this->settings_sections as $section ) {
 				register_setting( $section['id'], $section['id'], array( $this, 'sanitize_options' ) );
 			}
@@ -149,7 +163,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Get field description for display
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
 		public function get_field_description( $args ) {
 			if ( ! empty( $args['desc'] ) ) {
@@ -164,9 +178,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Displays a text field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_text( $args ) {
+		public function callback_text( $args ) {
 
 			$value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size        = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -176,24 +190,24 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html  = sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a url field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_url( $args ) {
+		public function callback_url( $args ) {
 			$this->callback_text( $args );
 		}
 
 		/**
 		 * Displays a number field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_number( $args ) {
+		public function callback_number( $args ) {
 			$value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size        = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
 			$type        = isset( $args['type'] ) ? $args['type'] : 'number';
@@ -205,15 +219,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html  = sprintf( '<input type="%1$s" class="%2$s-number" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s%7$s%8$s%9$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder, $min, $max, $step );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a checkbox for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_checkbox( $args ) {
+		public function callback_checkbox( $args ) {
 
 			$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 
@@ -224,15 +238,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html .= sprintf( '%1$s</label>', $args['desc'] );
 			$html .= '</fieldset>';
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a multicheckbox a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_multicheck( $args ) {
+		public function callback_multicheck( $args ) {
 
 			$value = $this->get_option( $args['id'], $args['section'], $args['std'] );
 			$html  = '<fieldset>';
@@ -247,15 +261,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html .= $this->get_field_description( $args );
 			$html .= '</fieldset>';
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a multicheckbox a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_radio( $args ) {
+		public function callback_radio( $args ) {
 
 			$value = $this->get_option( $args['id'], $args['section'], $args['std'] );
 			$html  = '<fieldset>';
@@ -269,15 +283,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html .= $this->get_field_description( $args );
 			$html .= '</fieldset>';
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a selectbox for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_select( $args ) {
+		public function callback_select( $args ) {
 
 			$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -290,15 +304,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html .= sprintf( '</select>' );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a textarea for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_textarea( $args ) {
+		public function callback_textarea( $args ) {
 
 			$value       = esc_textarea( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size        = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -307,30 +321,29 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html  = sprintf( '<textarea rows="5" cols="100" class="%1$s-text" id="%2$s[%3$s]" name="%2$s[%3$s]"%4$s>%5$s</textarea>', $size, $args['section'], $args['id'], $placeholder, $value );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a textarea for a settings field
 		 *
-		 * @param array $args settings field args
-		 * @return string
+		 * @param array $args settings field args.
 		 */
-		function callback_html( $args ) {
-			echo $this->get_field_description( $args );
+		public function callback_html( $args ) {
+			echo $this->get_field_description( $args );  // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a rich text textarea for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_wysiwyg( $args ) {
+		public function callback_wysiwyg( $args ) {
 
 			$value = $this->get_option( $args['id'], $args['section'], $args['std'] );
 			$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : '500px';
 
-			echo '<div style="max-width: ' . $size . ';">';
+			echo '<div style="max-width: ' . $size . ';">';  // @codingStandardsIgnoreLine.
 
 			$editor_settings = array(
 				'teeny'         => true,
@@ -346,15 +359,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 
 			echo '</div>';
 
-			echo $this->get_field_description( $args );
+			echo $this->get_field_description( $args );  // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a file upload field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_file( $args ) {
+		public function callback_file( $args ) {
 
 			$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -365,15 +378,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html .= '<input type="button" class="button wpsa-browse" value="' . $label . '" />';
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a password field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_password( $args ) {
+		public function callback_password( $args ) {
 
 			$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -381,15 +394,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html  = sprintf( '<input type="password" class="%1$s-text" id="%2$s[%3$s]" name="%2$s[%3$s]" value="%4$s"/>', $size, $args['section'], $args['id'], $value );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Displays a color picker field for a settings field
 		 *
-		 * @param array $args settings field args
+		 * @param array $args settings field args.
 		 */
-		function callback_color( $args ) {
+		public function callback_color( $args ) {
 
 			$value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 			$size  = isset( $args['size'] ) && ! is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -397,15 +410,18 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			$html  = sprintf( '<input type="text" class="%1$s-text wp-color-picker-field" id="%2$s[%3$s]" name="%2$s[%3$s]" value="%4$s" data-default-color="%5$s" />', $size, $args['section'], $args['id'], $value, $args['std'] );
 			$html .= $this->get_field_description( $args );
 
-			echo $html;
+			echo $html; // @codingStandardsIgnoreLine.
 		}
 
 		/**
 		 * Sanitize callback for Settings API
 		 *
+		 * @param array $options santize option.
 		 * @return mixed
 		 */
-		function sanitize_options( $options ) {
+		public function sanitize_options( $options ) {
+
+			$logger_settings = array();
 
 			if ( ! $options ) {
 				return $options;
@@ -414,12 +430,17 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 			foreach ( $options as $option_slug => $option_value ) {
 				$sanitize_callback = $this->get_sanitize_callback( $option_slug );
 
-				// If callback is set, call it
+				// If callback is set, call it.
 				if ( $sanitize_callback ) {
 					$options[ $option_slug ] = call_user_func( $sanitize_callback, $option_value );
 					continue;
 				}
+
+				$logger_settings[ 'is_using_' . $option_slug ] = !empty( trim( $option_value ) ) ? true : false;
+
 			}
+
+			update_option( 'wpheaderandfooter_basics_logger', $logger_settings );
 
 			return $options;
 		}
@@ -427,23 +448,23 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Get sanitization callback for given option slug
 		 *
-		 * @param string $slug option slug
+		 * @param string $slug option slug.
 		 *
 		 * @return mixed string or bool false
 		 */
-		function get_sanitize_callback( $slug = '' ) {
+		public function get_sanitize_callback( $slug = '' ) {
 			if ( empty( $slug ) ) {
 				return false;
 			}
 
-			// Iterate over registered fields and see if we can find proper callback
+			// Iterate over registered fields and see if we can find proper callback.
 			foreach ( $this->settings_fields as $section => $options ) {
 				foreach ( $options as $option ) {
-					if ( $option['name'] != $slug ) {
+					if ( $option['name'] !== $slug ) {
 						continue;
 					}
 
-					// Return the callback name
+					// Return the callback name.
 					return isset( $option['sanitize_callback'] ) && is_callable( $option['sanitize_callback'] ) ? $option['sanitize_callback'] : false;
 				}
 			}
@@ -454,12 +475,12 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		/**
 		 * Get the value of a settings field
 		 *
-		 * @param string $option  settings field name
-		 * @param string $section the section name this field belongs to
-		 * @param string $default default text if it's not found
-		 * @return string
+		 * @param string $option  settings field name.
+		 * @param string $section the section name this field belongs to.
+		 * @param string $default default text if it's not found.
+		 * @return string $default the default text if it's not found or settings field name.
 		 */
-		function get_option( $option, $section, $default = '' ) {
+		public function get_option( $option, $section, $default = '' ) {
 
 			$options = get_option( $section );
 
@@ -475,15 +496,10 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		 *
 		 * Shows all the settings section labels as tab
 		 */
-		function show_navigation() {
+		public function show_navigation() {
 			$html = '<h2 class="nav-tab-wrapper">';
 
 			$count = count( $this->settings_sections );
-
-			// don't show the navigation if only one section exists
-			if ( $count === 1 ) {
-				// return;
-			}
 
 			foreach ( $this->settings_sections as $tab ) {
 				$html .= sprintf( '<a href="#%1$s" class="nav-tab" id="%1$s-tab">%2$s</a>', $tab['id'], $tab['title'] );
@@ -491,7 +507,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 
 			$html .= '</h2>';
 
-			echo $html;
+			echo $html;  // @codingStandardsIgnoreLine.
 		}
 
 		/**
@@ -499,11 +515,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		 *
 		 * This function displays every sections in a different form
 		 */
-		function show_forms() {
+		public function show_forms() {
 			?>
 		<div class="header-and-footer-setting">
 			<?php foreach ( $this->settings_sections as $form ) { ?>
-				<div id="<?php echo $form['id']; ?>" class="group" style="display: none;">
+				<div id="<?php echo esc_attr( $form['id'] ); ?>" class="group" style="display: none;">
 					<form method="post" action="options.php">
 						<?php
 						do_action( 'wsa_form_top_' . $form['id'], $form );
@@ -550,24 +566,24 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				<ul class="plugins_lists">
 					<li>
 						<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-headers-and-footers' ) ?>
+							<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-headers-and-footers' ); ?>
 						</a>
 					</li>
 
 					<li>
 						<a href="https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Google Analytics by Analytify', 'wp-headers-and-footers' ) ?>
+							<?php esc_html_e( 'Google Analytics by Analytify', 'wp-headers-and-footers' ); ?>
 						</a>
 					</li>
 
 					<li>
 						<a href="https://simplesocialbuttons.com?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Simple Social Buttons', 'wp-headers-and-footers' ) ?>
+							<?php esc_html_e( 'Simple Social Buttons', 'wp-headers-and-footers' ); ?>
 						</a>
 					</li>
-		  			<li>
+					<li>
 						<a href="http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-headers-and-footers' ) ?>
+						<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-headers-and-footers' ); ?>
 						</a>
 					</li>
 				</ul>
@@ -582,7 +598,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		 *
 		 * This code uses localstorage for displaying active tabs
 		 */
-		function script() {
+		public function script() {
 			?>
 		<script>
 			jQuery(document).ready(function($) {
@@ -654,10 +670,13 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		});
 		</script>
 			<?php
-			$this->_style_fix();
+			$this->style_fix();
 		}
 
-		function _style_fix() {
+		/**
+		 * The style fix if WP version is less than 5.8
+		 */
+		public function style_fix() {
 			global $wp_version;
 
 			if ( version_compare( $wp_version, '3.8', '<=' ) ) :
@@ -672,33 +691,37 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		* Get Section Description
-		* @param string $desc [description]
-		*
-		* @since 1.2.0
-		*/
-		function get_description( $desc ) {
+		 * Get Section Description
+		 *
+		 * @param string $desc The section description.
+		 *
+		 * @since 1.2.0
+		 */
+		public function get_description( $desc ) {
 			return $desc;
 		}
 
 		/**
-		* Prints out all settings sections added to a particular settings page
-		*
-		* @since 1.2.1
-		*/
-		function do_settings_sections( $page ) {
+		 * Prints out all settings sections added to a particular settings page
+		 *
+		 * @param string $page the page.
+		 * @since 1.2.1
+		 */
+		public function do_settings_sections( $page ) {
 			global $wp_settings_sections, $wp_settings_fields;
 
-			if ( !isset($wp_settings_sections) || !isset($wp_settings_sections[$page]) )
-			return;
+			if ( ! isset( $wp_settings_sections ) || ! isset( $wp_settings_sections[ $page ] ) ) {
+				return;
+			}
 
-			foreach ( (array) $wp_settings_sections[$page] as $section ) {
-				echo "<h3>{$section['title']}</h3>\n";
-				echo  $section['callback'] ;
-				if ( !isset($wp_settings_fields) || !isset($wp_settings_fields[$page]) || !isset($wp_settings_fields[$page][$section['id']]) )
-				continue;
+			foreach ( (array) $wp_settings_sections[ $page ] as $section ) {
+				echo "<h3>{$section['title']}</h3>\n"; // @codingStandardsIgnoreLine.
+				echo $section['callback']; // @codingStandardsIgnoreLine.
+				if ( ! isset( $wp_settings_fields ) || ! isset( $wp_settings_fields[ $page ] ) || ! isset( $wp_settings_fields[ $page ][ $section['id'] ] ) ) {
+					continue;
+				}
 				echo '<table class="form-table">';
-				do_settings_fields($page, $section['id']);
+				do_settings_fields( $page, $section['id'] );
 				echo '</table>';
 			}
 		}
