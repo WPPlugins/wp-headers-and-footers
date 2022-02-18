@@ -3,7 +3,7 @@
  * Send tracking data (logs) to WPB server.
  *
  * @package WPB_SDK
- * @since 1.4.0
+ * @since 1.3.1
  */
 
 namespace WPHeaderAndFooter_SDK;

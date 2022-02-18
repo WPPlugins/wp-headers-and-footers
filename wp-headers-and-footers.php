@@ -3,7 +3,7 @@
  * Plugin Name: WP Headers And Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: WPBrigade
  * Author URI: https://wpbrigade.com/?utm_source=plugin-meta&utm_medium=author-uri-link
  * License: GPLv3
@@ -27,7 +27,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @var string $version
 		 */
-		public $version = '1.3.1';
+		public $version = '1.3.2';
 
 		/**
 		 * The single instance of the class.
@@ -49,7 +49,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		/**
 		 * Include required core files used in admin and on the frontend.
 		 *
-		 * @version 1.4.0
+		 * @version 1.3.1
 		 */
 		public function includes() {
 
@@ -92,7 +92,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * Hook into actions and filters
 		 *
 		 * @since  1.0.0
-		 * @version 1.4.0
+		 * @version 1.3.1
 		 */
 		private function hooks() {
 
@@ -125,7 +125,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * Admin Scripts
 		 *
 		 * @param string $page The page slug.
-		 * @version 1.4.0
+		 * @version 1.3.1
 		 */
 		public function admin_scripts( $page ) {
 
@@ -159,6 +159,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * @param string|bool $value The value of the variable.
 		 */
 		private function define( $name, $value ) {
+
 			if ( ! defined( $name ) ) {
 				define( $name, $value );
 			}
@@ -173,6 +174,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * @return Main instance
 		 */
 		public static function instance() {
+
 			if ( is_null( self::$instance ) ) {
 				self::$instance = new self();
 			}
@@ -195,30 +197,54 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * Outputs script / style to the header
 		 *
 		 * @since 1.0.0
-		 * @version 1.4.0
+		 * @version 1.3.2
 		 */
 		public function frontend_header() {
-			$this->wp_hnf_output( 'wp_header_textarea' );
+
+			/**
+			 * Filter to add or exclude scripts to and from the frontend header.
+			 *
+			 * @since 1.3.2
+			 */
+			if ( apply_filters( 'wp_hnf_header_script', true ) ) {
+				$this->wp_hnf_output( 'wp_header_textarea' );
+			}
 		}
 
 		/**
 		 * Outputs script / style to the frontend below opening body
 		 *
 		 * @since 1.0.0
-		 * @version 1.4.0
+		 * @version 1.3.2
 		 */
 		public function frontend_body() {
-			$this->wp_hnf_output( 'wp_body_textarea' );
+
+			/**
+			 * Filter to add or exclude scripts to and from the frontend body.
+			 *
+			 * @since 1.3.2
+			 */
+			if ( apply_filters( 'wp_hnf_body_script', true ) ) {
+				$this->wp_hnf_output( 'wp_body_textarea' );
+			}
 		}
 
 		/**
 		 * Outputs script / style to the footer
 		 *
 		 * @since 1.0.0
-		 * @version 1.4.0
+		 * @version 1.3.2
 		 */
 		public function frontend_footer() {
-			$this->wp_hnf_output( 'wp_footer_textarea' );
+
+			/**
+			 * Filter to add or exclude scripts to and from the frontend footer.
+			 *
+			 * @since 1.3.2
+			 */
+			if ( apply_filters( 'wp_hnf_footer_script', true ) ) {
+				$this->wp_hnf_output( 'wp_footer_textarea' );
+			}
 		}
 
 		/**
@@ -226,7 +252,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @param string $script Setting Name.
 		 *
-		 * @version 1.4.0
+		 * @version 1.3.1
 		 * @return output
 		 */
 		public function wp_hnf_output( $script ) {
@@ -246,9 +272,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 
 			// Output.
 			echo wp_unslash( $meta ) . PHP_EOL;  // @codingStandardsIgnoreLine.
-
 		}
-
 	}
 
 endif;
