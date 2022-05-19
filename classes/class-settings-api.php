@@ -97,7 +97,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Initialize and registers the settings sections and fileds to WordPress
+		 * Initialize and registers the settings sections and fields to WordPress
 		 *
 		 * Usually this should be called at `admin_init` hook.
 		 *
@@ -123,7 +123,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				add_settings_section( $section['id'], $section['title'], $callback, $section['id'] );
 			}
 
-			// register settings fields.
+			// Register settings fields.
 			foreach ( $this->settings_fields as $section => $field ) {
 				foreach ( $field as $option ) {
 
@@ -154,14 +154,14 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 				}
 			}
 
-			// creates our settings in the options table.
+			// Creates our settings in the options table.
 			foreach ( $this->settings_sections as $section ) {
 				register_setting( $section['id'], $section['id'], array( $this, 'sanitize_options' ) );
 			}
 		}
 
 		/**
-		 * Get field description for display
+		 * Get field description for display.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -176,7 +176,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a text field for a settings field
+		 * Displays a text field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -194,7 +194,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a url field for a settings field
+		 * Displays a url field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -203,7 +203,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a number field for a settings field
+		 * Displays a number field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -223,7 +223,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a checkbox for a settings field
+		 * Displays a checkbox for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -242,7 +242,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a multicheckbox a settings field
+		 * Displays a multi checkbox a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -265,7 +265,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a multicheckbox a settings field
+		 * Displays a multi checkbox a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -287,7 +287,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a selectbox for a settings field
+		 * Displays a selectbox for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -308,7 +308,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a textarea for a settings field
+		 * Displays a textarea for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -325,7 +325,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a textarea for a settings field
+		 * Displays a textarea for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -334,7 +334,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a rich text textarea for a settings field
+		 * Displays a rich text textarea for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -363,7 +363,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a file upload field for a settings field
+		 * Displays a file upload field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -382,7 +382,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a password field for a settings field
+		 * Displays a password field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -398,7 +398,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Displays a color picker field for a settings field
+		 * Displays a color picker field for a settings field.
 		 *
 		 * @param array $args settings field args.
 		 */
@@ -414,9 +414,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Sanitize callback for Settings API
+		 * Sanitize callback for Settings API.
 		 *
-		 * @param array $options santize option.
+		 * @param array $options sanitize option.
 		 * @return mixed
 		 */
 		public function sanitize_options( $options ) {
@@ -436,7 +436,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 					continue;
 				}
 
-				$logger_settings[ 'is_using_' . $option_slug ] = !empty( trim( $option_value ) ) ? true : false;
+				$logger_settings[ 'is_using_' . $option_slug ] = ! empty( trim( $option_value ) ) ? true : false;
 
 			}
 
@@ -446,11 +446,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Get sanitization callback for given option slug
+		 * Get sanitization callback for given option slug.
 		 *
 		 * @param string $slug option slug.
 		 *
-		 * @return mixed string or bool false
+		 * @return mixed string or bool false.
 		 */
 		public function get_sanitize_callback( $slug = '' ) {
 			if ( empty( $slug ) ) {
@@ -473,7 +473,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Get the value of a settings field
+		 * Get the value of a settings field.
 		 *
 		 * @param string $option  settings field name.
 		 * @param string $section the section name this field belongs to.
@@ -492,9 +492,9 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Show navigations as tab
+		 * Show navigation as tab.
 		 *
-		 * Shows all the settings section labels as tab
+		 * Shows all the settings section labels as tab.
 		 */
 		public function show_navigation() {
 			$html = '<h2 class="nav-tab-wrapper">';
@@ -511,110 +511,111 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 		}
 
 		/**
-		 * Show the section settings forms
+		 * Show the section settings forms.
 		 *
-		 * This function displays every sections in a different form
+		 * This function displays every sections in a different form.
 		 */
 		public function show_forms() {
 			?>
-		<div class="header-and-footer-setting">
-			<?php foreach ( $this->settings_sections as $form ) { ?>
-				<div id="<?php echo esc_attr( $form['id'] ); ?>" class="group" style="display: none;">
-					<form method="post" action="options.php">
-						<?php
-						do_action( 'wsa_form_top_' . $form['id'], $form );
-						settings_fields( $form['id'] );
-						$this->do_settings_sections( $form['id'] );
-						do_action( 'wsa_form_bottom_' . $form['id'], $form );
-						if ( isset( $this->settings_fields[ $form['id'] ] ) ) :
-							?>
-						<div style="padding-left: 10px">
-							<?php submit_button(); ?>
-						</div>
-						<?php endif; ?>
-					</form>
+			<div class="header-and-footer-setting">
+				<?php foreach ( $this->settings_sections as $form ) { ?>
+					<div id="<?php echo esc_attr( $form['id'] ); ?>" class="group">
+						<form method="post" action="options.php">
+							<?php
+							do_action( 'wsa_form_top_' . $form['id'], $form );
+							settings_fields( $form['id'] );
+							$this->do_settings_sections( $form['id'] );
+							do_action( 'wsa_form_bottom_' . $form['id'], $form );
+							if ( isset( $this->settings_fields[ $form['id'] ] ) ) :
+								?>
+							<div class="hnf_submit">
+								<?php submit_button(); ?>
+							</div>
+							<?php endif; ?>
+						</form>
+					</div>
+				<?php } ?>
+			</div>
+			<div class="wpbr-sidebar">
+				<div class="sidebar postbox">
+					<h2> <span class="dashicons dashicons-share"></span> <?php esc_html_e( 'Spread the Word', 'wp-headers-and-footers' ); ?></h2>
+						<ul>
+							<li>
+								<a href="http://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-headers-and-footers' ); ?>">
+									<?php esc_html_e( 'Share on Twitter', 'wp-headers-and-footers' ); ?>
+									<span class="dashicons dashicons-twitter"></span>
+								</a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-headers-and-footers/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin', 'wp-headers-and-footers' ); ?>">
+									<?php esc_html_e( 'Share on Facebook', 'wp-headers-and-footers' ); ?>
+									<span class="dashicons dashicons-facebook"></span>
+								</a>
+							</li>
+							<li>
+								<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/#new-post" class="button wordpress" target="_blank" title="Rate on WordPress.org">
+									<?php esc_html_e( 'Rate on WordPress.org', 'wp-headers-and-footers' ); ?>
+									<span class="dashicons dashicons-wordpress"></span>
+								</a>
+							</li>
+						</ul>
 				</div>
-			<?php } ?>
-		</div>
-		<div class="wpbr-sidebar">
-			<div class="sidebar postbox">
-				<h2> <span class="dashicons dashicons-share"></span> <?php esc_html_e( 'Spread the Word', 'wp-headers-and-footers' ); ?></h2>
-					<ul>
+				<div class="sidebar postbox">
+					<h2><span class="dashicons dashicons-share-alt"> </span><?php esc_html_e( 'Recommended Plugins', 'wp-headers-and-footers' ); ?></h2>
+					<!-- <p>Following are the plugins highly recommend by Team WPBrigade.</p> -->
+					<ul class="plugins_lists">
 						<li>
-							<a href="http://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'Share on Twitter', 'wp-headers-and-footers' ); ?>
-								<span class="dashicons dashicons-twitter"></span>
+							<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
+								<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-headers-and-footers' ); ?>
+							</a>
+						</li>
+
+						<li>
+							<a href="https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-headers-and-footers' ); ?>">
+								<?php esc_html_e( 'Google Analytics by Analytify', 'wp-headers-and-footers' ); ?>
+							</a>
+						</li>
+
+						<li>
+							<a href="https://simplesocialbuttons.com?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
+								<?php esc_html_e( 'Simple Social Buttons', 'wp-headers-and-footers' ); ?>
 							</a>
 						</li>
 						<li>
-							<a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-headers-and-footers/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'Share on Facebook', 'wp-headers-and-footers' ); ?>
-								<span class="dashicons dashicons-facebook"></span>
-							</a>
-						</li>
-						<li>
-							<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/#new-post" class="button wordpress" target="_blank" title="Rate on WordPress.org">
-								<?php esc_html_e( 'Rate on WordPress.org', 'wp-headers-and-footers' ); ?>
-								<span class="dashicons dashicons-wordpress"></span>
+							<a href="http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
+							<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-headers-and-footers' ); ?>
 							</a>
 						</li>
 					</ul>
+				</div>
 			</div>
-			<div class="sidebar postbox">
-				<h2><span class="dashicons dashicons-share-alt"> </span><?php esc_html_e( 'Recommended Plugins', 'wp-headers-and-footers' ); ?></h2>
-				<!-- <p>Following are the plugins highly recommend by Team WPBrigade.</p> -->
-				<ul class="plugins_lists">
-					<li>
-						<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-headers-and-footers' ); ?>
-						</a>
-					</li>
-
-					<li>
-						<a href="https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Google Analytics by Analytify', 'wp-headers-and-footers' ); ?>
-						</a>
-					</li>
-
-					<li>
-						<a href="https://simplesocialbuttons.com?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Simple Social Buttons', 'wp-headers-and-footers' ); ?>
-						</a>
-					</li>
-					<li>
-						<a href="http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-						<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-headers-and-footers' ); ?>
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
 			<?php
-			$this->script();
+			// wp_enqueue_script( 'wpheaderandfooter_admin_script', plugins_url( '/asset/js/settings-api-script.js', __FILE__ ), array( 'jquery' ), '1.0.0', false );
+$this->script();
 		}
 
 		/**
-		 * Tabbable JavaScript codes & Initiate Color Picker
+		 * Tab able JavaScript codes & Initiate Color Picker.
 		 *
-		 * This code uses localstorage for displaying active tabs
+		 * This code uses local storage for displaying active tabs
 		 */
-		public function script() {
-			?>
+		public function script() { ?>
 		<script>
 			jQuery(document).ready(function($) {
+
 				//Initiate Color Picker
 				$('.wp-color-picker-field').wpColorPicker();
 
 				// Switches option sections
-				$('.group').hide();
+				$('.group').removeClass('is_show');
 				var activetab = '';
 				if (typeof(localStorage) != 'undefined' ) {
 					activetab = localStorage.getItem("activetab");
 				}
 				if (activetab != '' && $(activetab).length ) {
-					$(activetab).fadeIn();
+					$(activetab).addClass('is_show');
 				} else {
-					$('.group:first').fadeIn();
+					$('.group:first').addClass('is_show');
 				}
 				$('.group .collapsed').each(function(){
 					$(this).find('input:checked').parent().parent().parent().nextAll().each(
@@ -634,14 +635,15 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 					$('.nav-tab-wrapper a:first').addClass('nav-tab-active');
 				}
 				$('.nav-tab-wrapper a').click(function(evt) {
+					
 					$('.nav-tab-wrapper a').removeClass('nav-tab-active');
 					$(this).addClass('nav-tab-active').blur();
 					var clicked_group = $(this).attr('href');
 					if (typeof(localStorage) != 'undefined' ) {
 						localStorage.setItem("activetab", $(this).attr('href'));
 					}
-					$('.group').hide();
-					$(clicked_group).fadeIn();
+					$('.group').removeClass('is_show');
+					$(clicked_group).addClass('is_show');
 					evt.preventDefault();
 				});
 
@@ -667,9 +669,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 					// Finally, open the modal
 					file_frame.open();
 				});
-		});
+
+
+				});
 		</script>
-			<?php
+		<?php
 			$this->style_fix();
 		}
 

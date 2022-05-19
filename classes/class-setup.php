@@ -35,7 +35,6 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * Admin initialize function.
 		 */
 		public function admin_init() {
-
 			// Set the settings.
 			$this->settings_api->set_sections( $this->get_settings_sections() );
 			$this->settings_api->set_fields( $this->get_settings_fields() );
@@ -58,13 +57,18 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * The settings section.
 		 *
 		 * @since 1.1.0
+		 * @version 2.0.0
 		 */
 		public function get_settings_sections() {
 			$sections = array(
 				array(
 					'id'    => 'wpheaderandfooter_basics',
+					'title' => __( 'Scripts', 'wp-headers-and-footers' ),
+				),
+				array(
+					'id'    => 'wpheaderandfooter_settings',
 					'title' => __( 'Settings', 'wp-headers-and-footers' ),
-					'desc'  => __( 'WP Headers and Footers.', 'wp-headers-and-footers' ),
+					'desc'  => __( 'Set your priorities for each script tag.', 'wp-headers-and-footers' ),
 				),
 			);
 			return $sections;
@@ -74,7 +78,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * Returns all the settings fields
 		 *
 		 * @since 1.0.0
-		 * @version 1.2.3
+		 * @version 2.0.0
 		 *
 		 * @return array settings fields
 		 */
@@ -103,6 +107,32 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 						'type'  => 'textarea',
 					),
 				),
+				'wpheaderandfooter_settings' => array(
+					array(
+						'name'        => 'wp_header_priority',
+						'label'       => __( "Header's Priority:", 'wp-headers-and-footers' ),
+						/* Translators: The header textarea description */
+						'desc'        => sprintf( __( 'The priority for %1$s section. %2$sDefault is 10%3$s', 'wp-headers-and-footers' ), '&#60head&#62', '<i>', '</i>' ),
+						'type'        => 'number',
+						'placeholder' => '1',
+					),
+					array(
+						'name'        => 'wp_body_priority',
+						'label'       => __( "Body's Priority:", 'wp-headers-and-footers' ),
+						/* Translators: The body textarea description */
+						'desc'        => sprintf( __( 'The priority for %1$s tag. %2$sDefault is 10%3$s', 'wp-headers-and-footers' ), '&#60body&#62', '<i>', '</i>' ),
+						'type'        => 'number',
+						'placeholder' => '10',
+					),
+					array(
+						'name'        => 'wp_footer_priority',
+						'label'       => __( "Footer's Priority:", 'wp-headers-and-footers' ),
+						/* Translators: The footer textarea description */
+						'desc'        => sprintf( __( 'The priority for %1$s tag. %2$sDefault is 10%3$s', 'wp-headers-and-footers' ), '&#60footer&#62', '<i>', '</i>' ),
+						'type'        => 'number',
+						'placeholder' => '99',
+					),
+				),
 			);
 
 			return $settings_fields;
@@ -112,8 +142,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * The header and footer settings section and forms callback
 		 *
 		 * @since 1.1.0
+		 * @version 2.0.0
 		 */
 		public function wp_header_and_footer_callback() {
+			echo $this::wp_hnf_admin_page_header();
+
 			echo '<div class="wrap wp-headers-and-footers">';
 
 			$this->settings_api->show_navigation();
@@ -139,5 +172,28 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 			return $pages_options;
 		}
 
+		/**
+		 * Header HTML.
+		 * Call on Header and Footer page at dashboard.
+		 *
+		 * @since 2.0.0
+		 */
+		public static function wp_hnf_admin_page_header() {
+
+			?>
+			<div class="wp_hnf-header-wrapper">
+				<div class="wp_hnf-header-container">
+					<div class="wp_hnf-header-logo">
+						<a href="https://wpbrigade.com" target="_blank"><img src="<?php echo WPHEADERANDFOOTER_DIR_URL . 'asset/img/logo.svg'; ?>"></a>
+					</div>
+					<div class="wp_hnf-header-cta">
+					<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/" class="wp_hnf-pro-cta" target="_blank">
+						<?php echo esc_html__( 'Support', 'wp-headers-and-footers' ); ?>
+					</a>
+					</div>
+				</div>
+			</div>
+			<?php
+		}
 	}
 endif;

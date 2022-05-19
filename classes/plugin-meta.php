@@ -40,7 +40,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Plugin_Meta' ) ) :
 
 			echo '<style>.wp-headers-and-footers-rate-stars { display: inline-block; color: #ffb900; position: relative; top: 3px; }.wp-headers-and-footers-rate-stars svg{ fill:#ffb900; } .wp-headers-and-footers-rate-stars svg:hover{ fill:#ffb900 } .wp-headers-and-footers-rate-stars svg:hover ~ svg{ fill:none; } </style>';
 
-			$plugin_rate   = 'https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/?rate=5#new-post';
+			$plugin_rate   = 'https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/?rate=5#rate-response';
 			$plugin_filter = 'https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/?filter=5';
 			$svg_xmlns     = 'https://www.w3.org/2000/svg';
 			$svg_icon      = '';
@@ -49,7 +49,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Plugin_Meta' ) ) :
 				$svg_icon .= "<svg xmlns='" . esc_url( $svg_xmlns ) . "' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>";
 			}
 
-			// Set icon for thumbsup.
+			// Set icon for thumbs up.
 			$meta_fields[] = '<a href="' . esc_url( $plugin_filter ) . '" target="_blank"><span class="dashicons dashicons-thumbs-up"></span>' . __( 'Vote!', 'wp-headers-and-footers' ) . '</a>';
 
 			// Set icon for 5-star reviews. v1.1.22.

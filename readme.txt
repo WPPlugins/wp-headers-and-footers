@@ -4,8 +4,8 @@ Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-lin
 Donate link: Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=donate-url-link
 Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
-Tested up to: 5.9
-Stable tag: 1.3.2
+Tested up to: 6.0
+Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,39 +76,45 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Changelog ==
 
+= 2.0.0 - 2022-05-19 = 
+* New Feature: Introducing settings to set the priority for each header, footer or body script's location.
+* Enhancement: Introducing new dashboard design layout.
+* Enhancement: Added a review notification for administrator only.
+* Compatibility: Compatible with WordPress 6.0
+
 = 1.3.2 - 2022-02-18
 * Enhancement: Added a filter `wp_hnf_header_script` to enhance the header scripts.
 * Enhancement: Added a filter `wp_hnf_body_script` to enhance the body scripts.
 * Enhancement: Added a filter `wp_hnf_footer_script` to enhance the footer scripts.
-* Compatibility : Compatible with WordPress 5.9.
+* Compatibility: Compatible with WordPress 5.9.
 
 = 1.3.1 - 2021-12-01
-* Enhancement : Code Optimization.
-* Enhancement : Add compatibility of Mozilla Firefox on dashboard settings.
-* Compatibility : Compatible with WordPress 5.8.
-* Compatibility : Compatible with PHP 8.0.
+* Enhancement: Code Optimization.
+* Enhancement: Add compatibility of Mozilla Firefox on dashboard settings.
+* Compatibility: Compatible with WordPress 5.8.
+* Compatibility: Compatible with PHP 8.0.
 
 = 1.3.0 - 2021-06-05
 * New Feature: Introducing Code Editor for writing scripts.
 * Bugfix: Plugin language domain updated to 'wp-headers-and-footers'
 * Enhancement: Dashboard design updated.
-* Enhancement : Code Optimization.
-* Compatibility : Compatible with WordPress 5.7.
+* Enhancement: Code Optimization.
+* Compatibility: Compatible with WordPress 5.7.
 
 = 1.2.2 - 2021-04-04
-* Compatibility : Compatible with WordPress 5.7.
-* Compatibility : PHP 8.0
-* Enhancement : Code Optimization.
+* Compatibility: Compatible with WordPress 5.7.
+* Compatibility: PHP 8.0
+* Enhancement: Code Optimization.
 
 = 1.2.1 - 2020-12-08 = 
-* Compatibility : Compatible with WordPress 5.6.
+* Compatibility: Compatible with WordPress 5.6.
 * Bugfix: PHP Error.
 
 = 1.2.0 - 2020-12-08 = 
 * Bugfix: Remove PHP 7 deprecated function.
 
 = 1.1.0 - 2020-03-21 =
-* Compatibility : Compatible with WordPress 5.4.
+* Compatibility: Compatible with WordPress 5.4.
 * Enhancement: Dashboard Design updated.
 
 = 1.0.0 =
@@ -117,5 +123,5 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Upgrade Notice ==
 
-= 1.3.2 =
+= 2.0.0 =
 * Upgrade Immediately.

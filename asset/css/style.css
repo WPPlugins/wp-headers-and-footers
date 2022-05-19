@@ -10,7 +10,31 @@
     border: 1px solid #ccd0d4;
 }
 
+.header-and-footer-setting input[type=number]{
+    padding: 13px 15px;
+    min-height: 30px;
+    border: 2px solid #D2DDF2;
+    height: 50px;
+    width: 100%;
+    font-family: "Poppins", sans-serif;
+    max-width: 450px;
+    color: #5C7697;
+    font-size: 14px;
+    line-height: 24px;
+    border-radius: 5px;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #fff;
+}
 
+#wpheaderandfooter_settings td .description {
+    font-family: "Poppins", sans-serif;
+    color: #5C7697;
+    font-size: 13px;
+    line-height: 24px;
+    margin: 4px 0 0 5px;
+    max-width: 750px;
+}
 /*--Side bar style--*/
 
 .header-and-footer-setting {

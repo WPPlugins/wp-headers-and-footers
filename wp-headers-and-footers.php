@@ -3,7 +3,7 @@
  * Plugin Name: WP Headers And Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 1.3.2
+ * Version: 2.0.0
  * Author: WPBrigade
  * Author URI: https://wpbrigade.com/?utm_source=plugin-meta&utm_medium=author-uri-link
  * License: GPLv3
@@ -27,7 +27,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @var string $version
 		 */
-		public $version = '1.3.2';
+		public $version = '2.0.0';
 
 		/**
 		 * The single instance of the class.
@@ -55,6 +55,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-setup.php';
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/plugin-meta.php';
+			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-notifications.php';
 
 			// set the logger settings option if was not set before.
 			if ( ! get_option( 'wpheaderandfooter_basics_logger' ) ) {
@@ -92,20 +93,38 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * Hook into actions and filters
 		 *
 		 * @since  1.0.0
-		 * @version 1.3.1
+		 * @version 2.0.0
 		 */
 		private function hooks() {
+
+			$head_priority   = $this->hnf_option( 'wpheaderandfooter_settings', 'wp_header_priority' );
+			$body_priority   = $this->hnf_option( 'wpheaderandfooter_settings', 'wp_body_priority' );
+			$footer_priority = $this->hnf_option( 'wpheaderandfooter_settings', 'wp_footer_priority' );
 
 			add_action( 'plugins_loaded', array( $this, 'textdomain' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
 			add_action( 'wp_print_scripts', array( $this, 'admin_scripts' ) );
-			add_action( 'wp_head', array( $this, 'frontend_header' ) );
 
-			if ( function_exists( 'wp_body_open' ) && version_compare( get_bloginfo( 'version' ), '5.2', '>=' ) ) {
-				add_action( 'wp_body_open', array( $this, 'frontend_body' ) );
+			if ( ! empty( $head_priority ) ) {
+				add_action( 'wp_head', array( $this, 'frontend_header' ), $head_priority );
+			} else {
+				add_action( 'wp_head', array( $this, 'frontend_header' ) );
 			}
 
-			add_action( 'wp_footer', array( $this, 'frontend_footer' ) );
+			if ( function_exists( 'wp_body_open' ) && version_compare( get_bloginfo( 'version' ), '5.2', '>=' ) ) {
+				if ( ! empty( $body_priority ) ) {
+					add_action( 'wp_body_open', array( $this, 'frontend_body' ), $body_priority );
+				} else {
+					add_action( 'wp_body_open', array( $this, 'frontend_body' ) );
+				}
+			}
+
+			if ( ! empty( $footer_priority ) ) {
+				add_action( 'wp_footer', array( $this, 'frontend_footer' ), $footer_priority );
+			} else {
+				add_action( 'wp_footer', array( $this, 'frontend_footer' ) );
+			}
+
 		}
 
 		/**
@@ -122,16 +141,36 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		}
 
 		/**
+		 * Get plugin options and apply proper check on their sub items.
+		 *
+		 * @param string     $option_name Name of the option.
+		 * @param string     $index Name of the sub option.
+		 * @param string|int $default default value of the option.
+		 *
+		 * @since 2.0.0
+		 */
+		public function hnf_option( $option_name, $index, $default = '' ) {
+
+			$option = get_option( $option_name );
+			if ( isset( $option[ $index ] ) && ! empty( $option[ $index ] ) ) {
+				return $option[ $index ];
+			}
+			return $default;
+		}
+
+		/**
 		 * Admin Scripts
 		 *
 		 * @param string $page The page slug.
-		 * @version 1.3.1
+		 * @version 2.0.0
 		 */
 		public function admin_scripts( $page ) {
 
 			if ( 'settings_page_wp-headers-and-footers' === $page ) {
 
-				wp_enqueue_style( 'wpheaderandfooter_stlye', plugins_url( 'asset/css/style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
+				wp_enqueue_style( 'wpheaderandfooter_style', plugins_url( 'asset/css/style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
+
+				wp_enqueue_style( 'wpheaderandfooter_admin_style', plugins_url( 'asset/css/admin-style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
 
 				$editor_args = array( 'type' => 'text/html' );
 
@@ -252,7 +291,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @param string $script Setting Name.
 		 *
-		 * @version 1.3.1
+		 * @version 2.0.0
 		 * @return output
 		 */
 		public function wp_hnf_output( $script ) {
@@ -263,8 +302,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 			endif;
 
 			// Get meta.
-			$wp_hnf_setting = get_option( 'wpheaderandfooter_basics' );
-			$meta           = ! empty( $wp_hnf_setting[ $script ] ) ? $wp_hnf_setting[ $script ] : false;
+			$meta = $this->hnf_option( 'wpheaderandfooter_basics', $script, false );
 
 			if ( '' === trim( $meta ) || ! $meta ) :
 				return;
