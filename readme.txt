@@ -1,11 +1,11 @@
 === Insert Headers And Footers ===
 Contributors: WPBrigade, hiddenpearls, desideveloper
+Donate link: https://wpbrigade.com/go/donate-header-footer
 Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-link
-Donate link: Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=donate-url-link
 Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
 Tested up to: 6.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -26,10 +26,11 @@ The simple interface of this plugin allows you to add code and different scripts
 * Add Google Optimize Code for A/B testing ( Ab Testing )
 * Add Google search console authentication code to any theme for verification
 * Add Custom CSS, any script, and HTML to your website
-Google Tag Manager code/script insertion
+* Google Tag Manager code/script insertion
+* You can also add microsoft clarity tracking code to your website
 * You can also insert code to your website body section
-Can add Bing webmaster tool code for website verification
-Add Google AdSense code
+* Can add Bing webmaster tool code for website verification
+* Add Google AdSense code
 
 **If you find our plugin useful, please leave a good rating/review and check our other plugins.**
 
@@ -75,6 +76,10 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 
 == Changelog ==
+
+= 2.0.1 - 2022-11-02 =
+* Enhancement: Update Languages (POT) file.
+* Compatibility: Compatible with WordPress 6.0
 
 = 2.0.0 - 2022-05-19 = 
 * New Feature: Introducing settings to set the priority for each header, footer or body script's location.
@@ -123,5 +128,5 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Upgrade Notice ==
 
-= 2.0.0 =
-* Upgrade Immediately.
+= 2.0.1 =
+* Upgrade Immediately. Language Update.
