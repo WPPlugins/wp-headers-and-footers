@@ -4,8 +4,8 @@ Donate link: https://wpbrigade.com/go/donate-header-footer
 Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-link
 Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
-Tested up to: 6.0
-Stable tag: 2.0.1
+Tested up to: 6.3
+Stable tag: 2.0.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,7 +35,7 @@ The simple interface of this plugin allows you to add code and different scripts
 **If you find our plugin useful, please leave a good rating/review and check our other plugins.**
 
 * [Analytify - Google Analytics Plugin](https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade)
-* [LoginPress](https://loginpress.pro/) - For Custom login page and login page security
+* [LoginPress](https://loginpress.pro/?utm_source=wp-headers-and-footers) - For Custom login page and login page security
 * [Simple Social Buttons](https://simplesocialbuttons.com?utm_source=wp-headers-and-footers&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Social share buttons and social icons
 * [Related Posts Thumbnails Plugin](https://wordpress.org/plugins/related-posts-thumbnails/) - For related posts/products
 * [Under Construction, Coming Soon & Maintenance Mode](http://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-headers-and-footers&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Under construction & Coming soon page
@@ -76,6 +76,10 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 
 == Changelog ==
+
+= 2.0.2 - 2022-08-09 =
+* Enhancement: content updates.
+* Compatibility: Compatible with WordPress 6.3
 
 = 2.0.1 - 2022-11-02 =
 * Enhancement: Update Languages (POT) file.
@@ -128,5 +132,5 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Upgrade Notice ==
 
-= 2.0.1 =
-* Upgrade Immediately. Language Update.
+= 2.0.2 =
+* Upgrade Immediately.

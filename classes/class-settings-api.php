@@ -565,14 +565,14 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 					<!-- <p>Following are the plugins highly recommend by Team WPBrigade.</p> -->
 					<ul class="plugins_lists">
 						<li>
-							<a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'LoginPress - Login Customizer', 'wp-headers-and-footers' ); ?>
+							<a href="https://loginpress.pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
+								<?php esc_html_e( 'LoginPress: Login Page Customizer', 'wp-headers-and-footers' ); ?>
 							</a>
 						</li>
 
 						<li>
 							<a href="https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'Google Analytics by Analytify', 'wp-headers-and-footers' ); ?>
+								<?php esc_html_e( 'Analytify: Google Analytics for WordPress ', 'wp-headers-and-footers' ); ?>
 							</a>
 						</li>
 
