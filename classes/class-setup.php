@@ -20,12 +20,24 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		private $settings_api;
 
 		/**
+		 * Settings sections array
+		 *
+		 * @var object $diagnostics The diagnostics object of another class.
+		 */
+		private $diagnostics;
+		/**
 		 * The constructor of WPHeaderAndFooter Settings class
+		 *
+		 * @since 1.0.0
+		 * @version 2.1.0
 		 */
 		public function __construct() {
 
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-settings-api.php';
+			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-diagnostics-log.php';
+
 			$this->settings_api = new WPHeaderAndFooter_Settings_API();
+			$this->diagnostics  = new WPHeadersAndFooters_Diagnostics_Log();
 
 			add_action( 'admin_init', array( $this, 'admin_init' ) );
 			add_action( 'admin_menu', array( $this, 'register_options_page' ) );
@@ -57,9 +69,12 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * The settings section.
 		 *
 		 * @since 1.1.0
-		 * @version 2.0.0
+		 * @version 2.1.0
 		 */
 		public function get_settings_sections() {
+
+			$diagnostic_log = $this->diagnostics->wp_headers_and_footers_get_sysinfo();
+
 			$sections = array(
 				array(
 					'id'    => 'wpheaderandfooter_basics',
@@ -69,6 +84,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 					'id'    => 'wpheaderandfooter_settings',
 					'title' => __( 'Settings', 'wp-headers-and-footers' ),
 					'desc'  => __( 'Set your priorities for each script tag.', 'wp-headers-and-footers' ),
+				),
+				array(
+					'id'    => 'wpheaderandfooter_diagnostic_log',
+					'title' => __( 'Help & Troubleshooting', 'wp-headers-and-footers' ),
+					'desc'  => $diagnostic_log,
 				),
 			);
 			return $sections;
@@ -176,18 +196,19 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * Header HTML.
 		 * Call on Header and Footer page at dashboard.
 		 *
-		 * @since 2.0.0
+		 * @since 2.1.0
 		 */
 		public static function wp_hnf_admin_page_header() {
-
 			?>
 			<div class="wp_hnf-header-wrapper">
 				<div class="wp_hnf-header-container">
 					<div class="wp_hnf-header-logo">
-						<a href="https://wpbrigade.com" target="_blank"><img src="<?php echo WPHEADERANDFOOTER_DIR_URL . 'asset/img/logo.svg'; ?>"></a>
+						<a href="<?php echo esc_url( 'https://wpbrigade.com' ); ?>" target="_blank"><img src="<?php echo esc_url( WPHEADERANDFOOTER_DIR_URL . 'asset/img/logo.svg' ); ?>"></a>
 					</div>
 					<div class="wp_hnf-header-cta">
-					<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/" class="wp_hnf-pro-cta" target="_blank">
+					<a href="#" id="wpheaderandfooter_diagnostic_log-header"><?php echo esc_html( 'Diagnostic' ); ?><span><?php echo esc_html( ' Log' ); ?></span></a>
+
+					<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/wp-headers-and-footers/' ); ?>" class="wp_hnf-pro-cta" target="_blank">
 						<?php echo esc_html__( 'Support', 'wp-headers-and-footers' ); ?>
 					</a>
 					</div>

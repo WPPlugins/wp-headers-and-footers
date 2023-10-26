@@ -3,7 +3,7 @@
  * Plugin Name: WP Headers And Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/?utm_source=?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 2.0.2
+ * Version: 2.0.3
  * Author: WPBrigade
  * Author URI: https://wpbrigade.com/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * License: GPLv3
@@ -27,7 +27,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @var string $version
 		 */
-		public $version = '2.0.2';
+		public $version = '2.0.3';
 
 		/**
 		 * The single instance of the class.
@@ -93,7 +93,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 * Hook into actions and filters
 		 *
 		 * @since  1.0.0
-		 * @version 2.0.0
+		 * @version 2.1.0
 		 */
 		private function hooks() {
 
@@ -125,6 +125,8 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 				add_action( 'wp_footer', array( $this, 'frontend_footer' ) );
 			}
 
+			add_action( 'wp_ajax_wpheadersandfooters_log_download' , array( $this, 'wp_headers_and_footers_log_download' ) );
+			add_action( 'wp_ajax_nopriv_wpheadersandfooters_log_download' , array( $this, 'wp_headers_and_footers_log_download' ) );
 		}
 
 		/**
@@ -187,6 +189,13 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 				}
 
 				wp_enqueue_script( 'wpheaderandfooter_script', plugins_url( 'asset/js/script.js', __FILE__ ), array( 'jquery' ), WPHEADERANDFOOTER_VERSION, false );
+
+				// Create an array for localize.
+				$wp_headers_and_footers_localize = array(
+					'plugin_url' => plugins_url(),
+					'help_nonce' => wp_create_nonce( 'wp-headers-and-footers-log-nonce' ),
+				);
+				wp_localize_script( 'wpheaderandfooter_script', 'wpheadersandfooters_log', $wp_headers_and_footers_localize );
 
 			}
 		}
@@ -311,10 +320,28 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 			// Output.
 			echo wp_unslash( $meta ) . PHP_EOL;  // @codingStandardsIgnoreLine.
 		}
+
+		/**
+		 * The Ajax function callback to download the diagnostics.
+		 *
+		 * @since 2.1.0
+		 * @return void
+		 */
+		function wp_headers_and_footers_log_download() {
+
+			check_ajax_referer( 'wp-headers-and-footers-log-nonce', 'security' );
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( 'No cheating, huh!' );
+			}
+			$diagnostics = new WPHeadersAndFooters_Diagnostics_Log();
+			echo $diagnostics->wp_headers_and_footers_get_sysinfo( false );
+
+			wp_die();
+		}
 	}
 
 endif;
-
 
 /**
  * Returns the main instance of WP to prevent the need to use globals.

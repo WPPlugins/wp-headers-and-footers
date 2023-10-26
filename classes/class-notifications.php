@@ -140,4 +140,3 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 	}
 endif;
 new WPHeaderAndFooter_Notification();
-?>

@@ -5,7 +5,7 @@ Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-lin
 Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
 Tested up to: 6.3
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -77,7 +77,11 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Changelog ==
 
-= 2.0.2 - 2022-08-09 =
+= 2.0.3 - 2023-10-26 =
+* Enhancement: Introduced diagnostic log feature helps in product support.
+* Compatibility: Compatible with WordPress 6.3
+
+= 2.0.2 - 2023-08-09 =
 * Enhancement: content updates.
 * Compatibility: Compatible with WordPress 6.3
 
@@ -132,5 +136,5 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 
 == Upgrade Notice ==
 
-= 2.0.2 =
+= 2.0.3 =
 * Upgrade Immediately.
