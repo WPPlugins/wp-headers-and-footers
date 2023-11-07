@@ -152,6 +152,13 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 						'type'        => 'number',
 						'placeholder' => '99',
 					),
+					array(
+						'name'  => 'remove_all_settings',
+						'label' => __( 'Reset Settings:', 'wp-headers-and-footers' ),
+						/* Translators: The footer textarea description */
+						'desc'  => sprintf( __( 'Remove all scripts and settings on uninstall.', 'wp-headers-and-footers' ) ),
+						'type'  => 'checkbox',
+					),
 				),
 			);
 
@@ -168,7 +175,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 			echo $this::wp_hnf_admin_page_header();
 
 			echo '<div class="wrap wp-headers-and-footers">';
-
+			echo '<h1 style="display:none;">' . __( 'Insert Headers And Footers', 'wp-headers-and-footers' ) . '</h1>';
 			$this->settings_api->show_navigation();
 			$this->settings_api->show_forms();
 

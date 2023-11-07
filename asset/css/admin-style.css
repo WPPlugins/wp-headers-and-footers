@@ -479,7 +479,7 @@
   border-bottom: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   margin-top: 25px;
-  margin-bottom: 0;
+  margin-bottom: 10px;
   /*     border-left-color: #2271B1; */
 }
 .settings_page_wp-headers-and-footers .notice-success button {
@@ -530,6 +530,10 @@
 #wpheaderandfooter_diagnostic_log-tab{
 	display:none;
 }
+.form-table td fieldset label[for="wpuf-wpheaderandfooter_settings[remove_all_settings]"]{
+    margin-top: 13px !important;
+	color: #636b71 !important;
+}
 @media screen and (max-width: 1024px) {
   .settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
     padding: 16px 40px;
@@ -577,6 +581,9 @@
   }
   .settings_page_wp-headers-and-footers p.submit {
     text-align: center;
+  }
+  .form-table td fieldset label[for="wpuf-wpheaderandfooter_settings[remove_all_settings]"]{
+    margin-top: 0 !important;
   }
 }
 

@@ -39,6 +39,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 		 * Ask users to review our plugin on wordpress.org
 		 *
 		 * @since 1.3.3
+		 * @version 2.1.0
 		 */
 		public function wp_headers_and_footers_review_notice() {
 
@@ -48,7 +49,8 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 			$activation_time  = get_site_option( 'wpheaderandfooter_active_time' );
 			$review_dismissal = get_site_option( 'wpheaderandfooter_review_dismiss' );
 
-			if ( 'yes' === $review_dismissal ) :
+			// Update the $review_dismissal value in 2.1.0
+			if ( 'yes_v2_1_0' === $review_dismissal ) :
 				return;
 			endif;
 
@@ -71,6 +73,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 		 * Check and Dismiss review message.
 		 *
 		 * @since 1.3.3
+		 * @version 2.1.0
 		 */
 		private function wpheaderandfooter_review_dismissal() {
 
@@ -83,7 +86,8 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 				return;
 			endif;
 
-			add_site_option( 'wpheaderandfooter_review_dismiss', 'yes' );
+			// Update the $review_dismissal value in 2.1.0
+			update_site_option( 'wpheaderandfooter_review_dismiss', 'yes_v2_1_0' );
 		}
 
 		/**
@@ -110,11 +114,13 @@ if ( ! class_exists( 'WPHeaderAndFooter_Notification' ) ) :
 		 * Review notice message
 		 *
 		 * @since 1.3.3
+		 * @version 2.1.0
 		 */
 		public function wp_headers_and_footers_review_notice_message() {
 
 			$scheme      = ( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY ) ) ? '&' : '?';
-			$url         = $_SERVER['REQUEST_URI'] . $scheme . 'wpheaderandfooter_review_dismiss=yes';
+			// Update the wpheaderandfooter_review_dismiss value in 2.1.0
+			$url         = $_SERVER['REQUEST_URI'] . $scheme . 'wpheaderandfooter_review_dismiss=yes_v2_1_0';
 			$dismiss_url = wp_nonce_url( $url, 'wpheaderandfooter-review-nonce' );
 
 			$_later_link = $_SERVER['REQUEST_URI'] . $scheme . 'wpheaderandfooter_review_later=yes';

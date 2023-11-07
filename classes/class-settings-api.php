@@ -542,7 +542,7 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 						<ul>
 							<li>
 								<a href="http://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-headers-and-footers' ); ?>">
-									<?php esc_html_e( 'Share on Twitter', 'wp-headers-and-footers' ); ?>
+									<?php esc_html_e( 'Share on X/Twitter', 'wp-headers-and-footers' ); ?>
 									<span class="dashicons dashicons-twitter"></span>
 								</a>
 							</li>
